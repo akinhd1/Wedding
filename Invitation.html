@@ -201,6 +201,7 @@ body {
   background: var(--bg);
   box-shadow: 0 14px 34px -18px rgba(122, 26, 36, 0.35), 0 2px 6px rgba(122, 26, 36, 0.06);
   padding: 1.5rem 1.25rem 0.9rem;
+  --pad: 1.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -553,12 +554,12 @@ body {
 
 @media (min-width: 640px) {
   body { padding-top: 2rem; padding-bottom: 3rem; }
-  .card { padding-inline: 1.75rem; }
+  .card { padding-inline: 1.75rem; --pad: 1.75rem; }
   .base { width: calc(100% + 3.5rem); }
 }
 
 @media (max-width: 420px) {
-  .card { padding-inline: 1rem; gap: 1.1rem; }
+  .card { padding-inline: 1rem; gap: 1.1rem; --pad: 1rem; }
   .garland { width: clamp(2.7rem, 12vw, 3.4rem); }
   .deity { gap: 0.5rem; }
   .ganesha { width: 2.15rem; }
@@ -667,6 +668,23 @@ html { -webkit-text-size-adjust: 100%; }
 .rule::after { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .card > svg.rule { animation-name: card-rise; animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); animation-fill-mode: backwards; }
+}
+
+/* Children peeking in from the card edge, painted behind the text so no layout moves */
+.card { isolation: isolate; }
+.tiles-wrap { --w: 120px; position: relative; }
+.peek {
+  position: absolute; z-index: -1; pointer-events: none; overflow: hidden;
+  left: calc(var(--pad) * -1 - 4px); bottom: calc(100% - 16px);
+  width: calc(var(--w) * 0.583 + 4px); height: 150px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+.peek img { display: block; max-width: none; width: var(--w); height: auto; margin-left: calc(var(--w) * -0.082 + 4px); }
+.count .label { text-shadow: 0 0 6px #fdf7ea, 0 0 3px #fdf7ea; }
+@keyframes peek-in { from { transform: translateX(-45%); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .peek img { animation: peek-in 0.9s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 }
 </style>
 </head>
@@ -870,12 +888,15 @@ html { -webkit-text-size-adjust: 100%; }
 
   <section class="count" aria-label="Countdown to the wedding">
     <p class="label" id="count-label">Countdown to our wedding</p>
+    <div class="tiles-wrap">
+      <div class="peek" aria-hidden="true"><img src="https://raw.githubusercontent.com/akinhd1/Wedding/refs/heads/main/cd_bg.png" alt="" width="450" height="666" loading="lazy" decoding="async"></div>
     <ul class="tiles" id="tiles" role="timer" aria-labelledby="count-label">
-      <li class="tile"><span class="num" id="d">00</span><span class="unit">Days</span></li>
-      <li class="tile"><span class="num" id="h">00</span><span class="unit">Hours</span></li>
-      <li class="tile"><span class="num" id="m">00</span><span class="unit">Minutes</span></li>
-      <li class="tile"><span class="num" id="s">00</span><span class="unit">Seconds</span></li>
-    </ul>
+        <li class="tile"><span class="num" id="d">00</span><span class="unit">Days</span></li>
+        <li class="tile"><span class="num" id="h">00</span><span class="unit">Hours</span></li>
+        <li class="tile"><span class="num" id="m">00</span><span class="unit">Minutes</span></li>
+        <li class="tile"><span class="num" id="s">00</span><span class="unit">Seconds</span></li>
+      </ul>
+    </div>
     <p class="done" id="done" hidden></p>
   </section>
 
