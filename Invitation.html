@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wedding Invitation | Anil Kumar &amp; Honni — Midnight Jewel — Vibrant Edition</title>
-<meta name="claude:search" content="A single-card wedding invitation with a live countdown, event schedule, venue directions and add-to-calendar links. Cream, gold, maroon and leaf green with jasmine garlands, a small Ganesha and a lotus. Also known as a digital wedding card or e-invite.">
+<title>Wedding Invitation | Anil Kumar &amp; Honni</title>
+<meta name="claude:search" content="A single-card wedding invitation with a live countdown, event schedule, venue directions and add-to-calendar links. Classic cream, gold, maroon and leaf green by default, with an optional vibrant Midnight Jewel colour theme, jasmine garlands, a small Ganesha and a lotus. Also known as a digital wedding card or e-invite.">
 <meta name="description" content="Join us to celebrate the wedding of Anil Kumar R and Honni on 24 January 2027 at Sri Venkateshwara Kalyana Mantapa, Maddur.">
 <link rel="canonical" href="https://akinhd1.github.io/Wedding/">
-<meta name="theme-color" content="#153B36" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100F19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#D8C5A5" id="themeColor">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fdf7ea'/%3E%3Cg transform='translate%280 1%29'%3E%3Cellipse cx='16' cy='16' rx='3.3' ry='8.5' transform='rotate%28-62 16 25%29' fill='%23e17b94'/%3E%3Cellipse cx='16' cy='16' rx='3.3' ry='8.5' transform='rotate%2862 16 25%29' fill='%23e17b94'/%3E%3Cellipse cx='16' cy='16' rx='3.3' ry='8.5' transform='rotate%28-32 16 25%29' fill='%23ea93a7'/%3E%3Cellipse cx='16' cy='16' rx='3.3' ry='8.5' transform='rotate%2832 16 25%29' fill='%23ea93a7'/%3E%3Cellipse cx='16' cy='16' rx='3.3' ry='8.5' transform='rotate%280 16 25%29' fill='%23f4abb8'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -32,8 +31,17 @@
 <script type="application/ld+json">{"@type": "Event", "name": "Wedding of Anil Kumar R and Honni (Muhurtha)", "startDate": "2027-01-24T10:00:00+05:30", "endDate": "2027-01-24T10:45:00+05:30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Sri Venkateshwara Kalyana Mantapa", "address": "Mysuru–Bengaluru Highway, Maddur"}, "@context": "https://schema.org", "image": "https://akinhd1.github.io/Wedding/preview_image.png", "description": "Join us to celebrate the wedding of Anil Kumar R and Honni on 24 January 2027 at Sri Venkateshwara Kalyana Mantapa, Maddur.", "subEvent": [{"@type": "Event", "name": "Wedding Reception", "startDate": "2027-01-23T19:00:00+05:30", "endDate": "2027-01-23T22:00:00+05:30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Sri Venkateshwara Kalyana Mantapa", "address": "Mysuru–Bengaluru Highway, Maddur"}}, {"@type": "Event", "name": "Beegara Oota", "startDate": "2027-01-31T12:00:00+05:30", "endDate": "2027-01-31T15:00:00+05:30", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Gowdahalli", "address": "Kanakapura"}}]}</script>
 <script>
 (function (d) {
-  /* "js" enables the live countdown. If the countdown script never reports ready ("js-ready"), the class is removed again and the static date line is shown. */
   var root = d.documentElement;
+  /* Colour theme: Classic by default; a saved choice is applied before the page paints. */
+  var palette = "classic";
+  try {
+    var saved = localStorage.getItem("wedding-invitation-palette");
+    if (saved === "classic" || saved === "vibrant") palette = saved;
+  } catch (e) {}
+  root.setAttribute("data-palette", palette);
+  var meta = d.getElementById("themeColor");
+  if (meta) meta.setAttribute("content", palette === "vibrant" ? "#10172D" : "#F7E9D8");
+  /* "js" enables the live countdown. If the countdown script never reports ready ("js-ready"), the class is removed again and the static date line is shown. */
   root.classList.add("js");
   window.addEventListener("load", function () {
     if (!root.classList.contains("js-ready")) root.classList.remove("js");
@@ -55,36 +63,170 @@ html {
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top,0px);
   padding-bottom: env(safe-area-inset-bottom,0px);
-  --outer: #160F22;
-  --bg: #123D36;
-  --paper: #194B42;
-  --gold: #C69A4B;
-  --gold-soft: rgba(184, 137, 58, 0.55);
-  --gold-text: #E0C28A;
-  --maroon: #E34F78;
-  --green: #FDF7EA;
-  --muted: #C6DCEA;
+  color-scheme: light;
+  /* Fonts */
   --display: "Playfair Display", Georgia, "Times New Roman", serif;
   --body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --kannada: "Noto Serif Kannada", "Kannada MN", "Kannada Sangam MN", "Tunga", serif;
-  color-scheme: light;
+  /* Theme: Classic (default). Vibrant overrides these on screen below. */
+  --page-bg: #F7E9D8;
+  --bg: #FFFAF0;
+  --gold: #B7832F;
+  --gold-text: #875A18;
+  --accent: #7D2946;
+  --ink: #49343A;
+  --ink-invocation: #49343A;
+  --muted: #66515A;
+  --name: #7D2946;
+  --name-shadow: 0 1px 0 rgba(183, 131, 47, 0.16);
+  --label: #7D2946;
+  --and: #A66A20;
+  --num: #7D2946;
+  --heart: #D44768;
+  --focus: #7D2946;
+  --card-bg: #FFFAF0;
+  --card-border: #B7832F;
+  --card-line: rgba(183, 131, 47, 0.62);
+  --card-shadow: 0 18px 42px -18px rgba(65, 35, 29, 0.38), 0 3px 10px rgba(65, 35, 29, 0.10);
+  --tile-bg: linear-gradient(180deg, #FFFDF7, #F7EBD9);
+  --tile-border: rgba(183, 131, 47, 0.62);
+  --tile-outline: rgba(183, 131, 47, 0.34);
+  --tile-shadow: 0 3px 10px rgba(65, 35, 29, 0.07);
+  --btn-bg: #7D2946;
+  --btn-fg: #FFFCF4;
+  --btn-border: #7D2946;
+  --btn-shadow: 0 3px 8px rgba(65, 35, 29, 0.22);
+  --btn-hover-bg: #642038;
+  --alt-fg: #7D2946;
+  --alt-border: #B7832F;
+  --alt-shadow: none;
+  --alt-hover-bg: rgba(183, 131, 47, 0.16);
+  --alt-hover-fg: #642038;
+  --chip-fg: #7D2946;
+  --small-border: rgba(183, 131, 47, 0.72);
+  --small-bg: rgba(183, 131, 47, 0.09);
+  --cal-border: rgba(183, 131, 47, 0.76);
+  --cal-bg: rgba(183, 131, 47, 0.10);
+  --peek-opacity: 1;
+  --rule-filter: none;
+  --tog-bg: rgba(255, 250, 240, 0.96);
+  --tog-fg: #49343A;
+  --tog-border: rgba(183, 131, 47, 0.82);
+  --tog-shadow: 0 5px 18px rgba(65, 35, 29, 0.20);
+  --tog-focus: #7D2946;
+  /* Artwork colours (garlands, leaves, lotus, jasmine, dividers) */
+  --jasmine-1: #FFF9EA;
+  --jasmine-2: #E8D6B7;
+  --gold-1: #F0D17C;
+  --leaf-1: #4E8A52;
+  --leaf-2: #397747;
+  --leaf-3: #75A653;
+  --leaf-4: #2F7045;
+  --leaf-5: #548447;
+  --gold-2: #D0A34C;
+  --gold-3: #B7832F;
+  --rose-1: #E76B83;
+  --rose-2: #C43F60;
+  --rose-3: #D94F70;
+  --rose-4: #F08A9A;
+  --rose-5: #D34B6C;
+  --rose-6: #F5A9B0;
+  --rose-7: #E06483;
+  --rose-8: #F8C9C6;
+  --rose-9: #F19AAA;
+  --rose-10: #FCE0D8;
+  --rose-11: #B83258;
+  --gold-4: #E6BD62;
+  --leaf-6: #28643D;
+  --leaf-7: #397747;
+  --jasmine-3: #D0A34C;
+  --gold-5: #EAC66F;
+  --rose-12: #BD3E60;
+  --rose-13: #F5B7BF;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --outer: #0B0712;
-    color-scheme: light dark;
+/* Theme: Vibrant (Midnight Jewel). Screen only, so printing always uses Classic. */
+@media not print {
+  html[data-palette="vibrant"] {
+    color-scheme: dark;
+    --page-bg: radial-gradient(ellipse at 12% 10%, rgba(201,54,104,.22), transparent 34rem), radial-gradient(ellipse at 88% 86%, rgba(30,118,95,.22), transparent 36rem), linear-gradient(140deg, #090F20 0%, #17213B 48%, #102F39 100%);
+    --bg: #142C43;
+    --gold: #C69A4B;
+    --gold-text: #E8D8B8;
+    --accent: #E34F78;
+    --ink: #F6F0E6;
+    --ink-invocation: #F0E6D8;
+    --muted: #C8D6DE;
+    --name: #FFF4E7;
+    --name-shadow: 0 2px 12px rgba(0,0,0,.22);
+    --label: #E8D8B8;
+    --and: #E34F78;
+    --num: #E8D8B8;
+    --heart: #E34F78;
+    --focus: #E34F78;
+    --card-bg: radial-gradient(ellipse at 50% 0%, rgba(198,154,75,.10), transparent 46%), linear-gradient(150deg, #174C50 0%, #123B49 52%, #102D3E 100%);
+    --card-border: #A98245;
+    --card-line: rgba(224, 194, 138, 0.42);
+    --card-shadow: 0 24px 68px rgba(0,0,0,.48), 0 0 30px rgba(201,54,104,.10);
+    --tile-bg: linear-gradient(150deg, #245B61, #123847);
+    --tile-border: rgba(198, 154, 75, 0.68);
+    --tile-outline: rgba(198, 154, 75, 0.18);
+    --tile-shadow: 0 8px 20px rgba(0,0,0,.20), inset 0 1px rgba(255,255,255,.06);
+    --btn-bg: #C93652;
+    --btn-fg: #FFF4E7;
+    --btn-border: #C93652;
+    --btn-shadow: 0 5px 16px rgba(0,0,0,.18);
+    --btn-hover-bg: #E34F78;
+    --alt-fg: #E8D8B8;
+    --alt-border: rgba(198, 154, 75, 0.76);
+    --alt-shadow: 0 5px 16px rgba(0,0,0,.18);
+    --alt-hover-bg: rgba(198, 154, 75, 0.12);
+    --alt-hover-fg: #FFF4E7;
+    --chip-fg: #E8D8B8;
+    --small-border: rgba(198, 154, 75, 0.64);
+    --small-bg: rgba(198, 154, 75, 0.09);
+    --cal-border: rgba(198, 154, 75, 0.64);
+    --cal-bg: rgba(198, 154, 75, 0.09);
+    --peek-opacity: .95;
+    --rule-filter: drop-shadow(0 0 4px rgba(198,154,75,.20));
+    --tog-bg: rgba(16, 23, 45, 0.88);
+    --tog-fg: #F6F0E6;
+    --tog-border: rgba(224, 216, 196, 0.68);
+    --tog-shadow: 0 4px 14px rgba(0,0,0,.24);
+    --tog-focus: #E8D8B8;
+    --jasmine-1: #fff4d6;
+    --jasmine-2: #cdb47f;
+    --gold-1: #e0c28a;
+    --leaf-1: #23856a;
+    --leaf-2: #1e765f;
+    --leaf-3: #2d936f;
+    --leaf-4: #17634f;
+    --leaf-5: #23856a;
+    --gold-2: #d8b96b;
+    --gold-3: #c69a4b;
+    --rose-1: #e34f78;
+    --rose-2: #c93652;
+    --rose-3: #d9365b;
+    --rose-4: #e34f78;
+    --rose-5: #c93668;
+    --rose-6: #e87591;
+    --rose-7: #e34f78;
+    --rose-8: #f09aaa;
+    --rose-9: #ddb2b9;
+    --rose-10: #ead0cc;
+    --rose-11: #d83d70;
+    --gold-4: #e0c28a;
+    --leaf-6: #17634f;
+    --leaf-7: #1e765f;
+    --jasmine-3: #cdb47f;
+    --gold-5: #e0c28a;
+    --rose-12: #c93652;
+    --rose-13: #e87591;
   }
-  :root:not([data-theme="light"]) .card {
-    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.3);
-  }
-}
-:root[data-theme="dark"] {
-  --outer: #0B0712;
 }
 body {
   margin: 0;
-  background: var(--outer);
-  color: var(--green);
+  background: var(--page-bg);
+  color: var(--ink);
   font-family: var(--body);
   font-size: 16px;
   line-height: 1.55;
@@ -92,7 +234,7 @@ body {
   text-rendering: optimizeLegibility;
   min-height: 100vh;
   box-sizing: border-box;
-  padding-block: 1rem 2rem;
+  padding-block: 1rem 4.75rem;
   padding-left: max(12px, env(safe-area-inset-left, 0px));
   padding-right: max(12px, env(safe-area-inset-right, 0px));
 }
@@ -116,9 +258,9 @@ body {
   max-width: 480px;
   box-sizing: border-box;
   margin: 0 auto;
-  border: 1.5px solid var(--gold);
-  background: var(--bg);
-  box-shadow: 0 14px 34px -18px rgba(122, 26, 36, 0.35), 0 2px 6px rgba(122, 26, 36, 0.06);
+  border: 1.5px solid var(--card-border);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
   padding: 1.5rem 1.25rem 0.9rem;
   --pad: 1.25rem;
   display: flex;
@@ -132,7 +274,7 @@ body {
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid var(--gold-soft);
+  border: 1px solid var(--card-line);
   pointer-events: none;
 }
 
@@ -222,6 +364,7 @@ body {
   height: auto;
   background: none;
   overflow: visible;
+  filter: var(--rule-filter);
 }
 .invocation {
   margin: -0.5rem 0 0;
@@ -233,7 +376,7 @@ body {
   font-size: clamp(0.74rem, 3vw, 0.82rem);
   line-height: 1.5;
   text-wrap: balance;
-  color: var(--green);
+  color: var(--ink-invocation);
 }
 
 /* Couple */
@@ -261,15 +404,15 @@ body {
   font-size: 1.5rem;
   letter-spacing: 0.04em;
   line-height: 1;
-  color: var(--gold-text);
+  color: var(--and);
 }
 .pname {
-  text-shadow: 0 1px 0 rgba(184, 137, 58, 0.12);
+  text-shadow: var(--name-shadow);
   font-family: var(--display);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: 0.005em;
-  color: var(--maroon);
+  color: var(--name);
   font-size: clamp(2.2rem, 9.8vw, 3rem);
 }
 .alias {
@@ -293,7 +436,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--maroon);
+  color: var(--label);
 }
 .count .label {
   text-shadow: 0 0 6px var(--bg), 0 0 3px var(--bg);
@@ -312,10 +455,10 @@ body {
 }
 .tile {
   border-radius: 0.35rem;
-  box-shadow: 0 3px 10px rgba(122, 26, 36, 0.045);
-  background: linear-gradient(180deg, #20584D, var(--paper));
-  border: 1px solid var(--gold-soft);
-  outline: 1px solid rgba(184, 137, 58, 0.3);
+  box-shadow: var(--tile-shadow);
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  outline: 1px solid var(--tile-outline);
   outline-offset: -5px;
   padding: 1rem 0.25rem 0.8rem;
   text-align: center;
@@ -327,7 +470,7 @@ body {
   font-weight: 600;
   font-size: clamp(2.1rem, 10vw, 3.15rem);
   line-height: 1;
-  color: var(--maroon);
+  color: var(--num);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .unit {
@@ -344,7 +487,7 @@ body {
   font-family: var(--display);
   font-style: italic;
   font-size: 1.75rem;
-  color: var(--maroon);
+  color: var(--accent);
 }
 .count-fallback {
   font-size: 1.1rem;
@@ -366,6 +509,7 @@ html.js .count-fallback {
   bottom: calc(100% - 16px);
   width: calc(var(--w) * 0.583 + 4px);
   height: 150px;
+  opacity: var(--peek-opacity);
   -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
   mask-image: linear-gradient(to bottom, #000 80%, transparent);
 }
@@ -388,7 +532,7 @@ html.js .count-fallback {
   font-weight: 500;
   font-size: clamp(1.25rem, 5.4vw, 1.55rem);
   line-height: 1.2;
-  color: var(--green);
+  color: var(--ink);
 }
 .ev-time {
   margin-top: 0.2rem !important;
@@ -414,12 +558,12 @@ html.js .count-fallback {
   letter-spacing: 0.24em;
 }
 .muhurtha-event .ev-date {
-  color: var(--maroon);
+  color: var(--name);
   font-size: clamp(1.5rem, 6.6vw, 1.9rem);
 }
 .muhurtha-event .ev-time {
   font-size: 0.98rem;
-  color: var(--maroon);
+  color: var(--accent);
 }
 .reception-event {
   margin-top: -0.25rem;
@@ -431,7 +575,7 @@ html.js .count-fallback {
 .reception-event .ev-date, .beegara-event .ev-date {
   margin-top: 0.1rem !important;
   font-size: clamp(1.02rem, 4.3vw, 1.2rem);
-  color: var(--green);
+  color: var(--ink);
 }
 .reception-event .ev-time, .beegara-event .ev-time {
   font-size: 0.76rem;
@@ -465,7 +609,7 @@ html.js .count-fallback {
   max-width: 100%;
   line-height: 1.25;
   text-wrap: balance;
-  color: var(--green);
+  color: var(--ink);
 }
 .venue .venue-place {
   letter-spacing: 0.04em;
@@ -491,7 +635,7 @@ html.js .count-fallback {
   justify-content: center;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--maroon);
+  border: 1px solid var(--btn-border);
   border-radius: 999px;
   transition: color 0.2s ease, border-color 0.2s ease;
   margin-top: 0;
@@ -500,28 +644,28 @@ html.js .count-fallback {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.13em;
-  background: var(--maroon);
-  color: var(--bg);
-  box-shadow: 0 2px 6px rgba(122, 26, 36, 0.18);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: var(--btn-shadow);
 }
 .map:hover {
-  background: #C93652;
-  color: var(--bg);
-  border-color: #C93652;
+  background: var(--btn-hover-bg);
+  color: var(--btn-fg);
+  border-color: var(--btn-hover-bg);
 }
 .map:focus-visible {
-  outline: 2px solid var(--maroon);
+  outline: 2px solid var(--focus);
   outline-offset: 4px;
 }
 .map-alt {
   background: transparent;
-  color: var(--maroon);
-  border-color: var(--gold);
-  box-shadow: none;
+  color: var(--alt-fg);
+  border-color: var(--alt-border);
+  box-shadow: var(--alt-shadow);
 }
 .map-alt:hover {
-  background: rgba(184, 137, 58, 0.14);
-  color: var(--maroon);
+  background: var(--alt-hover-bg);
+  color: var(--alt-hover-fg);
   border-color: var(--gold);
 }
 .map-small {
@@ -530,10 +674,10 @@ html.js .count-fallback {
   justify-content: center;
   margin-top: 0.32rem;
   padding: 0.25rem 0.72rem;
-  border: 1px solid rgba(184, 137, 58, 0.65);
+  border: 1px solid var(--small-border);
   border-radius: 999px;
-  background: rgba(184, 137, 58, 0.055);
-  color: var(--maroon);
+  background: var(--small-bg);
+  color: var(--chip-fg);
   font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.11em;
@@ -551,7 +695,7 @@ html.js .count-fallback {
   background: rgba(184, 137, 58, 0.13);
 }
 .map-small:focus-visible {
-  outline: 2px solid var(--maroon);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 .cal-icon {
@@ -563,10 +707,10 @@ html.js .count-fallback {
   height: 22px;
   margin-left: 0.55rem;
   vertical-align: middle;
-  border: 1px solid rgba(184, 137, 58, 0.7);
+  border: 1px solid var(--cal-border);
   border-radius: 50%;
-  background: rgba(184, 137, 58, 0.07);
-  color: var(--maroon);
+  background: var(--cal-bg);
+  color: var(--chip-fg);
   letter-spacing: 0;
 }
 .cal-icon::after {
@@ -583,11 +727,11 @@ html.js .count-fallback {
   background: rgba(184, 137, 58, 0.18);
 }
 .cal-icon:focus-visible {
-  outline: 2px solid var(--maroon);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 a:focus-visible {
-  outline: 3px solid var(--maroon);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -597,7 +741,7 @@ a:focus-visible {
   font-family: var(--display);
   font-style: italic;
   font-weight: 500;
-  color: var(--green);
+  color: var(--ink);
   font-size: 1.15rem;
 }
 .logo-lotus-stage {
@@ -662,7 +806,7 @@ a:focus-visible {
   content: "♥";
   position: absolute;
   inset: 0;
-  color: #E34F78;
+  color: var(--heart);
   font-family: Georgia, serif;
   font-size: 10px;
   line-height: 1;
@@ -747,11 +891,51 @@ a:focus-visible {
   }
 }
 
+/* Theme toggle */
+.palette-toggle {
+  position: fixed;
+  z-index: 1000;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--tog-border);
+  border-radius: 50%;
+  background: var(--tog-bg);
+  color: var(--tog-fg);
+  box-shadow: var(--tog-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  .palette-toggle:hover {
+    transform: translateY(-1px);
+  }
+}
+.palette-toggle:active {
+  transform: scale(0.96);
+}
+.palette-toggle:focus-visible {
+  outline: 2px solid var(--tog-focus);
+  outline-offset: 3px;
+}
+.palette-icon {
+  font-size: 1.32rem;
+  line-height: 1;
+}
+
 /* Breakpoints */
 @media (min-width: 640px) {
   body {
     padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-bottom: 4.75rem;
   }
   .card {
     padding-inline: 1.75rem;
@@ -815,6 +999,12 @@ a:focus-visible {
   :root {
     padding: 0;
   }
+  body {
+    padding-bottom: 2rem;
+  }
+  .palette-toggle {
+    display: none;
+  }
   html, body {
     background: #fff !important;
   }
@@ -831,336 +1021,33 @@ a:focus-visible {
     print-color-adjust: exact;
   }
 }
-
-/* MIDNIGHT JEWEL — REFINED, LOWER-GLARE PALETTE */
-:root {
-  --outer: #100F19;
-  --bg: #153B36;
-  --paper: #1B4840;
-  --gold: #C69A4B;
-  --gold-soft: rgba(217, 185, 120, 0.62);
-  --gold-text: #E0C28A;
-  --maroon: #E34F78;
-  --green: #F1E9D9;
-  --muted: #C2D0CC;
-  color-scheme: dark;
-}
-body {
-  background:
-    radial-gradient(ellipse at 12% 8%, rgba(169,104,121,.11), transparent 32rem),
-    radial-gradient(ellipse at 90% 88%, rgba(78,128,109,.15), transparent 34rem),
-    linear-gradient(145deg, #0B0A11 0%, #15121C 50%, #102A28 100%);
-  color: #F1E9D9;
-}
-.card {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(217,185,120,.07), transparent 45%),
-    linear-gradient(155deg, #1B4840 0%, #153B36 56%, #102F2C 100%);
-  border: 1.5px solid #A98245;
-  box-shadow: 0 22px 64px rgba(0,0,0,.48), 0 0 26px rgba(189,163,111,.08);
-}
-.card::before { border: 1px solid rgba(231,212,168,.36); }
-.pname { color: #F1E9D9; text-shadow: 0 2px 12px rgba(0,0,0,.16); }
-.and { color: #E34F78; }
-.parents, .alias, .ev-time, .event .ev-place, .venue .venue-place,
-.unit { color: #C2D0CC; }
-.label, .muhurtha-event .label, .reception-event .label,
-.beegara-event .label { color: #E0C28A; }
-.muhurtha-event .ev-date { color: #F1E9D9; }
-.ev-date, .venue-name, .foot { color: #F1E9D9; }
-.tile {
-  background: linear-gradient(155deg, #28564C, #12332F);
-  border: 1px solid rgba(217,185,120,.68);
-  outline: 1px solid rgba(217,185,120,.16);
-  box-shadow: 0 7px 18px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.045);
-}
-.num { color: #E0C28A; }
-.map {
-  background: #C93652;
-  color: #FFF5E9;
-  border-color: #C93652;
-  box-shadow: 0 4px 14px rgba(0,0,0,.16);
-}
-.map:hover { background: #B77C8B; border-color: #B77C8B; color: #FFF5E9; }
-.map-alt {
-  background: transparent;
-  color: #E0C28A;
-  border-color: rgba(217,185,120,.72);
-}
-.map-alt:hover { background: rgba(217,185,120,.09); color: #F1E9D9; }
-.map-small, .cal-icon {
-  color: #E0C28A;
-  border-color: rgba(217,185,120,.62);
-  background: rgba(217,185,120,.07);
-}
-.signature-caption { color: #E0C28A; }
-.invocation { color: #E8E0D1; }
-.peek { opacity: .88; }
-.rule { filter: drop-shadow(0 0 3px rgba(217,185,120,.16)); }
-.heart-spark::before { color: #E34F78; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --outer: #100F19; }
-}
-@media print {
-  html, body { background: #100F19 !important; }
-  .card { box-shadow: none; }
-}
-
-
-/* MIDNIGHT JEWEL — VIBRANT EDITION */
-:root {
-  --outer: #10172D;
-  --bg: #142C43;
-  --paper: #153B4A;
-  --gold: #C69A4B;
-  --gold-soft: rgba(198,154,75,.62);
-  --gold-text: #E8D8B8;
-  --maroon: #E34F78;
-  --green: #F6F0E6;
-  --muted: #C8D6DE;
-  color-scheme: dark;
-}
-body {
-  background:
-    radial-gradient(ellipse at 12% 10%, rgba(201,54,104,.22), transparent 34rem),
-    radial-gradient(ellipse at 88% 86%, rgba(30,118,95,.22), transparent 36rem),
-    linear-gradient(140deg, #090F20 0%, #17213B 48%, #102F39 100%);
-  color: #F6F0E6;
-}
-.card {
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(198,154,75,.10), transparent 46%),
-    linear-gradient(150deg, #174C50 0%, #123B49 52%, #102D3E 100%);
-  border: 1.5px solid #A98245;
-  box-shadow: 0 24px 68px rgba(0,0,0,.48), 0 0 30px rgba(201,54,104,.10);
-}
-.card::before { border: 1px solid rgba(224,194,138,.42); }
-.pname { color: #FFF4E7; text-shadow: 0 2px 12px rgba(0,0,0,.22); }
-.and { color: #E34F78; }
-.parents, .alias, .ev-time, .event .ev-place, .venue .venue-place,
-.unit { color: #C8D6DE; }
-.label, .muhurtha-event .label, .reception-event .label,
-.beegara-event .label { color: #E8D8B8; }
-.muhurtha-event .ev-date { color: #FFF4E7; }
-.ev-date, .venue-name, .foot { color: #F6F0E6; }
-.tile {
-  background: linear-gradient(150deg, #245B61, #123847);
-  border: 1px solid rgba(198,154,75,.68);
-  outline: 1px solid rgba(198,154,75,.18);
-  box-shadow: 0 8px 20px rgba(0,0,0,.20), inset 0 1px rgba(255,255,255,.06);
-}
-.num { color: #E8D8B8; }
-.map {
-  background: #C93652;
-  color: #FFF4E7;
-  border-color: #C93652;
-  box-shadow: 0 5px 16px rgba(0,0,0,.18);
-}
-.map:hover { background: #E34F78; border-color: #E34F78; color: #FFF4E7; }
-.map-alt {
-  background: transparent;
-  color: #E8D8B8;
-  border-color: rgba(198,154,75,.76);
-}
-.map-alt:hover { background: rgba(198,154,75,.12); color: #FFF4E7; }
-.map-small, .cal-icon {
-  color: #E8D8B8;
-  border-color: rgba(198,154,75,.64);
-  background: rgba(198,154,75,.09);
-}
-.signature-caption { color: #E8D8B8; }
-.invocation { color: #F0E6D8; }
-.peek { opacity: .95; }
-.rule { filter: drop-shadow(0 0 4px rgba(198,154,75,.20)); }
-.heart-spark::before { color: #E34F78; }
-
-
-/* Palette switcher */
-.palette-toggle {
-  position: fixed;
-  z-index: 1000;
-  right: max(14px, env(safe-area-inset-right, 0px));
-  bottom: max(14px, env(safe-area-inset-bottom, 0px));
-  width: 42px;
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 1px solid rgba(224,216,196,.68);
-  border-radius: 50%;
-  background: rgba(16,23,45,.88);
-  color: #F6F0E6;
-  box-shadow: 0 4px 14px rgba(0,0,0,.24);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-.palette-toggle:hover { transform: translateY(-1px); }
-.palette-toggle:active { transform: scale(.96); }
-.palette-toggle:focus-visible {
-  outline: 2px solid #E8D8B8;
-  outline-offset: 3px;
-}
-.palette-toggle .palette-icon {
-  font-size: 1.32rem;
-  line-height: 1;
-}
-.palette-toggle .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Classic palette: restore the original invitation colours without changing layout. */
-html[data-palette="classic"] {
-  --outer: #F6EBD6;
-  --bg: #FDF7EA;
-  --paper: #FAF0DC;
-  --gold: #B8893A;
-  --gold-soft: rgba(184,137,58,.55);
-  --gold-text: #8A6119;
-  --maroon: #7A1A24;
-  --green: #2F4A2E;
-  --muted: #566149;
-  color-scheme: light;
-}
-html[data-palette="classic"]:not([data-theme="light"]) { --outer: #F6EBD6; }
-html[data-palette="classic"] body {
-  background: var(--outer);
-  color: var(--green);
-}
-html[data-palette="classic"] .card {
-  background: var(--bg);
-  border-color: var(--gold);
-  box-shadow: 0 14px 34px -18px rgba(122,26,36,.35), 0 2px 6px rgba(122,26,36,.06);
-}
-html[data-palette="classic"] .card::before { border-color: var(--gold-soft); }
-html[data-palette="classic"] .pname { color: var(--maroon); text-shadow: 0 1px 0 rgba(184,137,58,.12); }
-html[data-palette="classic"] .and,
-html[data-palette="classic"] .signature-caption { color: var(--gold-text); }
-html[data-palette="classic"] .parents,
-html[data-palette="classic"] .alias,
-html[data-palette="classic"] .ev-time,
-html[data-palette="classic"] .event .ev-place,
-html[data-palette="classic"] .venue .venue-place,
-html[data-palette="classic"] .unit { color: var(--muted); }
-html[data-palette="classic"] .label { color: var(--maroon); }
-html[data-palette="classic"] .ev-date,
-html[data-palette="classic"] .venue-name,
-html[data-palette="classic"] .foot,
-html[data-palette="classic"] .invocation { color: var(--green); }
-html[data-palette="classic"] .tile {
-  background: linear-gradient(180deg, #FBF3E0, var(--paper));
-  border-color: var(--gold-soft);
-  outline-color: rgba(184,137,58,.3);
-  box-shadow: 0 3px 10px rgba(122,26,36,.045);
-}
-html[data-palette="classic"] .num { color: var(--maroon); }
-html[data-palette="classic"] .map {
-  background: var(--maroon);
-  color: var(--bg);
-  border-color: var(--maroon);
-  box-shadow: 0 2px 6px rgba(122,26,36,.18);
-}
-html[data-palette="classic"] .map:hover {
-  background: #611019;
-  color: var(--bg);
-  border-color: #611019;
-}
-html[data-palette="classic"] .map-alt {
-  background: transparent;
-  color: var(--maroon);
-  border-color: var(--gold);
-}
-html[data-palette="classic"] .map-alt:hover {
-  background: rgba(184,137,58,.14);
-  color: var(--maroon);
-  border-color: var(--gold);
-}
-html[data-palette="classic"] .map-small,
-html[data-palette="classic"] .cal-icon {
-  color: var(--maroon);
-  border-color: var(--gold);
-  background: transparent;
-}
-html[data-palette="classic"] .heart-spark::before { color: #B85B69; }
-html[data-palette="classic"] .palette-toggle {
-  background: rgba(253,247,234,.94);
-  color: #4A281F;
-  border-color: rgba(184,137,58,.72);
-  box-shadow: 0 5px 18px rgba(80,45,20,.16);
-}
-html[data-palette="classic"] .palette-toggle:focus-visible { outline-color: #7A1A24; }
-
-/* Restore the original SVG flower, foliage and jasmine colours in Classic mode. */
-html[data-palette="classic"] svg [fill="#FFF4D6"] { fill: #FFFAF0 !important; }
-html[data-palette="classic"] svg [stroke="#CDB47F"] { stroke: #D8CBA4 !important; }
-html[data-palette="classic"] svg [fill="#E0C28A"] { fill: #F1DC9A !important; }
-html[data-palette="classic"] svg [fill="#23856A"] { fill: #7F9D5A !important; }
-html[data-palette="classic"] svg [fill="#1E765F"] { fill: #6A8947 !important; }
-html[data-palette="classic"] svg [fill="#2D936F"] { fill: #92AE66 !important; }
-html[data-palette="classic"] svg [fill="#17634F"] { fill: #4D6D3A !important; }
-html[data-palette="classic"] svg [stroke="#17634F"] { stroke: #5F7D3C !important; }
-html[data-palette="classic"] svg [stroke="#23856A"] { stroke: #6F8E47 !important; }
-html[data-palette="classic"] svg [stroke="#D8B96B"] { stroke: #CDBF96 !important; }
-html[data-palette="classic"] svg [fill="#C69A4B"] { fill: #B8893A !important; }
-html[data-palette="classic"] svg [stroke="#C69A4B"] { stroke: #B8893A !important; }
-html[data-palette="classic"] svg [fill="#E34F78"] { fill: #F0A3A0 !important; }
-html[data-palette="classic"] svg [stroke="#C93652"] { stroke: #D9787C !important; }
-html[data-palette="classic"] svg [stroke="#E87591"] { stroke: #E29A9B !important; }
-html[data-palette="classic"] svg [stroke="#D83D70"] { stroke: #C9566F !important; }
-html[data-palette="classic"] svg [fill="#C93652"] { fill: #C4506B !important; }
-html[data-palette="classic"] svg [stroke="#C93652"] { stroke: #D9787C !important; }
-html[data-palette="classic"] svg [fill="#D9365B"] { fill: #EE97A5 !important; }
-html[data-palette="classic"] svg [fill="#C93668"] { fill: #D8708B !important; }
-html[data-palette="classic"] svg [fill="#E87591"] { fill: #F3B9BD !important; }
-html[data-palette="classic"] svg [fill="#F09AAA"] { fill: #F6C0BB !important; }
-html[data-palette="classic"] svg [fill="#DDB2B9"] { fill: #F6C0BB !important; }
-html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important; }
-
 </style>
 </head>
 <body>
-
-<button class="palette-toggle" id="paletteToggle" type="button"
-        aria-label="Switch to the classic wedding invitation colours"
-        aria-pressed="false" title="Switch colour theme">
-  <span class="palette-icon" aria-hidden="true">◐</span>
-  <span class="sr-only" id="paletteToggleLabel">Classic colours</span>
-</button>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
 
     <g id="jf">
-      <g fill="#FFF4D6" stroke="#CDB47F" stroke-width="0.5">
+      <g stroke-width="0.5" style="fill:var(--jasmine-1);stroke:var(--jasmine-2)">
         <ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3"/>
         <ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(72)"/>
         <ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(144)"/>
         <ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(216)"/>
         <ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(288)"/>
       </g>
-      <circle r="1.7" fill="#E0C28A"/>
+      <circle r="1.7" style="fill:var(--gold-1)"/>
     </g>
-    <path id="lf" d="M0 0 C6 -5.5 14 -5.5 20 0 C14 5.5 6 5.5 0 0Z" fill="#23856A"/>
-    <path id="lf2" d="M0 0 C6 -5.5 14 -5.5 20 0 C14 5.5 6 5.5 0 0Z" fill="#1E765F"/>
+    <path id="lf" d="M0 0 C6 -5.5 14 -5.5 20 0 C14 5.5 6 5.5 0 0Z" style="fill:var(--leaf-1)"/>
+    <path id="lf2" d="M0 0 C6 -5.5 14 -5.5 20 0 C14 5.5 6 5.5 0 0Z" style="fill:var(--leaf-2)"/>
 
     <g id="garland">
-      <path d="M27 30 C9 28 1 15 3 3 C20 5 30 16 27 30Z" fill="#23856A"/>
-      <path d="M33 30 C51 28 59 15 57 3 C40 5 30 16 33 30Z" fill="#2D936F"/>
-      <path d="M26 28 C16 22 9 14 6 7" fill="none" stroke="#17634F" stroke-width="0.7"/>
-      <path d="M34 28 C44 22 51 14 54 7" fill="none" stroke="#23856A" stroke-width="0.7"/>
-      <line x1="30" y1="0" x2="30" y2="152" stroke="#D8B96B" stroke-width="0.8"/>
-      <circle cx="30" cy="2.5" r="2" fill="#C69A4B"/>
+      <path d="M27 30 C9 28 1 15 3 3 C20 5 30 16 27 30Z" style="fill:var(--leaf-1)"/>
+      <path d="M33 30 C51 28 59 15 57 3 C40 5 30 16 33 30Z" style="fill:var(--leaf-3)"/>
+      <path d="M26 28 C16 22 9 14 6 7" fill="none" stroke-width="0.7" style="stroke:var(--leaf-4)"/>
+      <path d="M34 28 C44 22 51 14 54 7" fill="none" stroke-width="0.7" style="stroke:var(--leaf-5)"/>
+      <line x1="30" y1="0" x2="30" y2="152" stroke-width="0.8" style="stroke:var(--gold-2)"/>
+      <circle cx="30" cy="2.5" r="2" style="fill:var(--gold-3)"/>
       <use href="#jf" x="24" y="26"/>
       <use href="#jf" x="36" y="36"/>
       <use href="#jf" x="24" y="46"/>
@@ -1177,8 +1064,8 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
       <use href="#lf2" transform="translate(37 47) rotate(-35) scale(0.5)"/>
       <use href="#lf" transform="translate(23 87) rotate(-145) scale(0.5)"/>
       <use href="#lf2" transform="translate(37 127) rotate(-35) scale(0.5)"/>
-      <ellipse cx="30" cy="154" rx="9" ry="4.5" fill="#23856A"/>
-      <path d="M30 156 C22 170 24 188 30 198 C36 188 38 170 30 156Z" fill="#E34F78" stroke="#C93652" stroke-width="0.6"/>
+      <ellipse cx="30" cy="154" rx="9" ry="4.5" style="fill:var(--leaf-5)"/>
+      <path d="M30 156 C22 170 24 188 30 198 C36 188 38 170 30 156Z" stroke-width="0.6" style="fill:var(--rose-1);stroke:var(--rose-2)"/>
       <path d="M23 158 C12 168 12 184 21 192 C27 183 27 168 23 158Z" fill="#f6c0bb" stroke="#e29a9b" stroke-width="0.5"/>
       <path d="M37 158 C48 168 48 184 39 192 C33 183 33 168 37 158Z" fill="#f6c0bb" stroke="#e29a9b" stroke-width="0.5"/>
       <path d="M30 160 C28 172 28 184 30 192" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.6"/>
@@ -1191,7 +1078,7 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
       <path d="M4 54 C4 58 8 60 10 57 C11 55 9 53 7.5 55"/>
       <use href="#cleaf" transform="translate(5.4 24.6) rotate(-62) scale(0.8)"/>
     </g>
-    <g id="corner" fill="none" stroke="#C69A4B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <g id="corner" fill="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--gold-3)">
       <path d="M4 54 C4 24 24 4 54 4"/>
       <use href="#cornerHalf"/>
       <use href="#cornerHalf" transform="matrix(0 1 1 0 0 0)"/>
@@ -1199,22 +1086,22 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
       <circle cx="24" cy="27.2" r="2.2"/>
       <circle cx="20.8" cy="24" r="2.2"/>
       <circle cx="27.2" cy="24" r="2.2"/>
-      <circle cx="24" cy="24" r="1.1" fill="#C69A4B" stroke="none"/>
-      <circle cx="32.5" cy="32.5" r="1.1" fill="#C69A4B" stroke="none"/>
-      <circle cx="38" cy="38" r="0.8" fill="#C69A4B" stroke="none"/>
-      <circle cx="42.5" cy="42.5" r="0.55" fill="#C69A4B" stroke="none"/>
+      <circle cx="24" cy="24" r="1.1" stroke="none" style="fill:var(--gold-3)"/>
+      <circle cx="32.5" cy="32.5" r="1.1" stroke="none" style="fill:var(--gold-3)"/>
+      <circle cx="38" cy="38" r="0.8" stroke="none" style="fill:var(--gold-3)"/>
+      <circle cx="42.5" cy="42.5" r="0.55" stroke="none" style="fill:var(--gold-3)"/>
     </g>
 
-    <linearGradient id="pkOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9365B"/><stop offset="1" stop-color="#E34F78"/></linearGradient>
-    <linearGradient id="pkBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C93668"/><stop offset="1" stop-color="#E87591"/></linearGradient>
-    <linearGradient id="pkMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E34F78"/><stop offset="1" stop-color="#F09AAA"/></linearGradient>
-    <linearGradient id="pkFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDB2B9"/><stop offset="1" stop-color="#EAD0CC"/></linearGradient>
+    <linearGradient id="pkOuter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rose-3)"/><stop offset="1" style="stop-color:var(--rose-4)"/></linearGradient>
+    <linearGradient id="pkBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rose-5)"/><stop offset="1" style="stop-color:var(--rose-6)"/></linearGradient>
+    <linearGradient id="pkMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rose-7)"/><stop offset="1" style="stop-color:var(--rose-8)"/></linearGradient>
+    <linearGradient id="pkFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rose-9)"/><stop offset="1" style="stop-color:var(--rose-10)"/></linearGradient>
 
     <g id="petal">
       <path d="M0 0 C-14 -8 -17 -34 0 -60 C17 -34 14 -8 0 0Z"/>
       <path d="M0 -3 C-1 -22 -1 -40 0 -55" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.6"/>
       <path d="M-2 -8 C-9 -22 -9 -38 -4 -50 M2 -8 C9 -22 9 -38 4 -50" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="0.5"/>
-      <path d="M0 0 C-14 -8 -17 -34 0 -60 C17 -34 14 -8 0 0Z" fill="none" stroke="#D83D70" stroke-opacity="0.35" stroke-width="0.5"/>
+      <path d="M0 0 C-14 -8 -17 -34 0 -60 C17 -34 14 -8 0 0Z" fill="none" stroke-opacity="0.35" stroke-width="0.5" style="stroke:var(--rose-11)"/>
     </g>
 
     <g id="leaf">
@@ -1224,43 +1111,43 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
     </g>
 
     <g id="bl">
-      <g fill="#FFF4D6" stroke="#CDB47F" stroke-width="0.45">
+      <g stroke-width="0.45" style="fill:var(--jasmine-1);stroke:var(--jasmine-2)">
         <ellipse cx="0" cy="-3.6" rx="2.5" ry="3.2"/>
         <ellipse cx="0" cy="-3.6" rx="2.5" ry="3.2" transform="rotate(72)"/>
         <ellipse cx="0" cy="-3.6" rx="2.5" ry="3.2" transform="rotate(144)"/>
         <ellipse cx="0" cy="-3.6" rx="2.5" ry="3.2" transform="rotate(216)"/>
         <ellipse cx="0" cy="-3.6" rx="2.5" ry="3.2" transform="rotate(288)"/>
       </g>
-      <circle r="1.5" fill="#E0C28A"/>
+      <circle r="1.5" style="fill:var(--gold-4)"/>
     </g>
 
     <g id="bud">
-      <path d="M0 0 C-3 -3 -3.2 -8 0 -11 C3.2 -8 3 -3 0 0Z" fill="#E34F78"/>
+      <path d="M0 0 C-3 -3 -3.2 -8 0 -11 C3.2 -8 3 -3 0 0Z" style="fill:var(--rose-7)"/>
       <path d="M0 -1 C-1 -4 -1 -7 0 -9.5" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.4"/>
-      <path d="M-2.4 0.5 C-1 -1.5 1 -1.5 2.4 0.5 C1 1.8 -1 1.8 -2.4 0.5Z" fill="#23856A"/>
+      <path d="M-2.4 0.5 C-1 -1.5 1 -1.5 2.4 0.5 C1 1.8 -1 1.8 -2.4 0.5Z" style="fill:var(--leaf-5)"/>
     </g>
 
     <g id="sprigL">
-      <use href="#leaf" fill="#17634F" transform="translate(172 134) rotate(214) scale(1.1)"/>
-      <use href="#leaf" fill="#1E765F" transform="translate(172 134) rotate(188) scale(1.35)"/>
-      <use href="#leaf" fill="#23856A" transform="translate(172 134) rotate(160) scale(1.15)"/>
+      <use href="#leaf" transform="translate(172 134) rotate(214) scale(1.1)" style="fill:var(--leaf-6)"/>
+      <use href="#leaf" transform="translate(172 134) rotate(188) scale(1.35)" style="fill:var(--leaf-7)"/>
+      <use href="#leaf" transform="translate(172 134) rotate(160) scale(1.15)" style="fill:var(--leaf-1)"/>
 
-      <path d="M168 134 C130 132 96 122 70 100 C50 83 40 62 36 36" fill="none" stroke="#17634F" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M99 118 C102 108 106 102 112 98 M70 100 C76 92 80 84 82 76 M53 82 C58 76 62 68 63 60" fill="none" stroke="#23856A" stroke-width="1" stroke-linecap="round"/>
+      <path d="M168 134 C130 132 96 122 70 100 C50 83 40 62 36 36" fill="none" stroke-width="1.5" stroke-linecap="round" style="stroke:var(--leaf-4)"/>
+      <path d="M99 118 C102 108 106 102 112 98 M70 100 C76 92 80 84 82 76 M53 82 C58 76 62 68 63 60" fill="none" stroke-width="1" stroke-linecap="round" style="stroke:var(--leaf-5)"/>
 
-      <use href="#leaf" fill="#1E765F" transform="translate(132 129) rotate(150) scale(0.95)"/>
-      <use href="#leaf" fill="#23856A" transform="translate(132 129) rotate(212) scale(1.05)"/>
-      <use href="#leaf" fill="#1E765F" transform="translate(99 118) rotate(168)"/>
-      <use href="#leaf" fill="#2D936F" transform="translate(99 118) rotate(240) scale(1.1)"/>
-      <use href="#leaf" fill="#17634F" transform="translate(70 100) rotate(262)"/>
-      <use href="#leaf" fill="#23856A" transform="translate(70 100) rotate(192) scale(1.05)"/>
-      <use href="#leaf" fill="#1E765F" transform="translate(53 82) rotate(205) scale(0.95)"/>
-      <use href="#leaf" fill="#2D936F" transform="translate(53 82) rotate(312) scale(0.9)"/>
-      <use href="#leaf" fill="#23856A" transform="translate(42 61) rotate(218) scale(0.85)"/>
-      <use href="#leaf" fill="#1E765F" transform="translate(42 61) rotate(322) scale(0.85)"/>
-      <use href="#leaf" fill="#2D936F" transform="translate(37 44) rotate(250) scale(0.75)"/>
-      <use href="#leaf" fill="#2D936F" transform="translate(37 44) rotate(295) scale(0.75)"/>
-      <use href="#leaf" fill="#23856A" transform="translate(36 38) rotate(270) scale(0.8)"/>
+      <use href="#leaf" transform="translate(132 129) rotate(150) scale(0.95)" style="fill:var(--leaf-7)"/>
+      <use href="#leaf" transform="translate(132 129) rotate(212) scale(1.05)" style="fill:var(--leaf-1)"/>
+      <use href="#leaf" transform="translate(99 118) rotate(168)" style="fill:var(--leaf-7)"/>
+      <use href="#leaf" transform="translate(99 118) rotate(240) scale(1.1)" style="fill:var(--leaf-3)"/>
+      <use href="#leaf" transform="translate(70 100) rotate(262)" style="fill:var(--leaf-6)"/>
+      <use href="#leaf" transform="translate(70 100) rotate(192) scale(1.05)" style="fill:var(--leaf-1)"/>
+      <use href="#leaf" transform="translate(53 82) rotate(205) scale(0.95)" style="fill:var(--leaf-7)"/>
+      <use href="#leaf" transform="translate(53 82) rotate(312) scale(0.9)" style="fill:var(--leaf-3)"/>
+      <use href="#leaf" transform="translate(42 61) rotate(218) scale(0.85)" style="fill:var(--leaf-1)"/>
+      <use href="#leaf" transform="translate(42 61) rotate(322) scale(0.85)" style="fill:var(--leaf-7)"/>
+      <use href="#leaf" transform="translate(37 44) rotate(250) scale(0.75)" style="fill:var(--leaf-3)"/>
+      <use href="#leaf" transform="translate(37 44) rotate(295) scale(0.75)" style="fill:var(--leaf-3)"/>
+      <use href="#leaf" transform="translate(36 38) rotate(270) scale(0.8)" style="fill:var(--leaf-1)"/>
 
       <use href="#bl" transform="translate(150 131) scale(0.9)"/>
       <use href="#bl" transform="translate(120 124) scale(1.15)"/>
@@ -1276,8 +1163,8 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
       <use href="#bud" transform="translate(29 41) rotate(-38)"/>
     </g>
   
-<linearGradient id="dvg" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="6" y2="0"><stop offset="0" stop-color="#C69A4B" stop-opacity="0.8"/><stop offset="1" stop-color="#C69A4B" stop-opacity="0"/></linearGradient>
-<g id="jfd"><g fill="#FFF4D6" stroke="#CDB47F" stroke-width="0.6"><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(72)"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(144)"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(216)"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(288)"/></g><circle r="1.7" fill="#E0C28A"/></g>
+<linearGradient id="dvg" gradientUnits="userSpaceOnUse" x1="86" y1="0" x2="6" y2="0"><stop offset="0" stop-opacity="0.8" style="stop-color:var(--gold-3)"/><stop offset="1" stop-opacity="0" style="stop-color:var(--gold-3)"/></linearGradient>
+<g id="jfd"><g stroke-width="0.6" style="fill:var(--jasmine-1);stroke:var(--jasmine-3)"><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(72)"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(144)"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(216)"/><ellipse cx="0" cy="-3.9" rx="2.6" ry="3.3" transform="rotate(288)"/></g><circle r="1.7" style="fill:var(--gold-5)"/></g>
 <g id="dvhalf">
 <path d="M88 13 H6" stroke="url(#dvg)" stroke-width="0.9" stroke-linecap="round" fill="none"/>
 <use href="#lf" transform="translate(66 13) rotate(212) scale(0.6)"/><use href="#lf2" transform="translate(66 13) rotate(148) scale(0.6)"/>
@@ -1288,7 +1175,7 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
 <use href="#jfd" transform="translate(77 13) scale(0.8)"/>
 </g>
 <g id="divider"><use href="#dvhalf"/><use href="#dvhalf" transform="translate(200 0) scale(-1 1)"/><use href="#jfd" transform="translate(100 13) scale(1.55)"/></g>
-<g id="hdivider"><use href="#dvhalf"/><use href="#dvhalf" transform="translate(200 0) scale(-1 1)"/><path d="M100 20.5C92 15 90.6 8.6 95.2 6.8c2.6-1 4.4 0.6 4.8 2.2 0.4-1.6 2.2-3.2 4.8-2.2 4.6 1.8 3.2 8.2-4.8 13.7z" fill="#C93652"/><path d="M96.2 9.2c0.9-0.9 2-0.9 2.7-0.2" stroke="#E87591" stroke-width="0.9" stroke-linecap="round" fill="none"/></g>
+<g id="hdivider"><use href="#dvhalf"/><use href="#dvhalf" transform="translate(200 0) scale(-1 1)"/><path d="M100 20.5C92 15 90.6 8.6 95.2 6.8c2.6-1 4.4 0.6 4.8 2.2 0.4-1.6 2.2-3.2 4.8-2.2 4.6 1.8 3.2 8.2-4.8 13.7z" style="fill:var(--rose-12)"/><path d="M96.2 9.2c0.9-0.9 2-0.9 2.7-0.2" stroke-width="0.9" stroke-linecap="round" fill="none" style="stroke:var(--rose-13)"/></g>
 </defs>
 </svg>
 
@@ -1395,7 +1282,7 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
   <svg class="base" viewBox="0 20 400 130" aria-hidden="true">
     <use href="#sprigL"/>
     <use href="#sprigL" transform="translate(400 0) scale(-1 1)"/>
-    <path d="M146 142 Q200 150 254 142" fill="none" stroke="#C69A4B" stroke-opacity="0.4" stroke-width="0.7" stroke-linecap="round"/>
+    <path d="M146 142 Q200 150 254 142" fill="none" stroke-opacity="0.4" stroke-width="0.7" stroke-linecap="round" style="stroke:var(--gold-3)"/>
     <g transform="translate(200 138) scale(1.12)">
       <g class="lotus-sway">
       <use href="#petal" fill="url(#pkOuter)" transform="rotate(-84) scale(0.8)"/>
@@ -1417,6 +1304,10 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
   </svg>
   </div>
 </main>
+
+<button class="palette-toggle" id="paletteToggle" type="button" aria-label="Vibrant colours" aria-pressed="false" title="Switch colour theme" hidden>
+  <span class="palette-icon" aria-hidden="true">&#9680;</span>
+</button>
 
 <script>
 (function () {
@@ -1469,32 +1360,22 @@ html[data-palette="classic"] svg [stroke="#E8D8B8"] { stroke: #D9CCA6 !important
 (function () {
   var root = document.documentElement;
   var button = document.getElementById("paletteToggle");
-  var label = document.getElementById("paletteToggleLabel");
-  if (!button || !label) return;
+  var meta = document.getElementById("themeColor");
+  if (!button) return;
+  var COLORS = { classic: "#F7E9D8", vibrant: "#10172D" };
 
-  var current = "vibrant";
-  try {
-    var saved = localStorage.getItem("wedding-invitation-palette");
-    if (saved === "classic" || saved === "vibrant") current = saved;
-  } catch (e) {}
-
-  function applyPalette(palette) {
-    current = palette;
+  function apply(palette, save) {
     root.setAttribute("data-palette", palette);
-    var classic = palette === "classic";
-    button.setAttribute("aria-pressed", classic ? "true" : "false");
-    button.setAttribute("aria-label", classic
-      ? "Switch to the vibrant Midnight Jewel colours"
-      : "Switch to the original classic wedding invitation colours");
-    button.title = classic ? "Switch to vibrant colours" : "Switch to classic colours";
-    label.textContent = classic ? "Vibrant colours" : "Classic colours";
-    try { localStorage.setItem("wedding-invitation-palette", palette); } catch (e) {}
+    button.setAttribute("aria-pressed", palette === "vibrant" ? "true" : "false");
+    if (meta) meta.setAttribute("content", COLORS[palette]);
+    if (save) { try { localStorage.setItem("wedding-invitation-palette", palette); } catch (e) {} }
   }
 
   button.addEventListener("click", function () {
-    applyPalette(current === "vibrant" ? "classic" : "vibrant");
+    apply(root.getAttribute("data-palette") === "vibrant" ? "classic" : "vibrant", true);
   });
-  applyPalette(current);
+  apply(root.getAttribute("data-palette") === "vibrant" ? "vibrant" : "classic", false);
+  button.hidden = false; /* only shown when JavaScript is running */
 })();
 </script>
 
